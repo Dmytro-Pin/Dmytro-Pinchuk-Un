@@ -51,39 +51,25 @@ def deleteElement():
     if deletePosition == -1:
         print("Element was not found")
     else:
-        print("Delete position " + str(deletePosition))
         del students[deletePosition]
 
 
 # function to update a student field by name, with sorting the list after update
 def updateElement():
     name = input("Please enter name to be updated: ")
-    updatePosition = -1
+    deletePosition = -1
     for item in students:
         if name == item["name"]:
-            updatePosition = students.index(item)
+            deletePosition = students.index(item)
             break
-    if updatePosition == -1:
+
+    if deletePosition == -1:
         print("Element was not found")
         return
 
-    new_name = input("Please enter new student name: ")
-    new_surname = input("Please enter new student surname: ")
-    new_phone = input("Please enter new student phone: ")
-    new_course = input("Please enter new student course: ")
-
-    updatedItem = {
-        "name": new_name,
-        "surname": new_surname,
-        "phone": new_phone,
-        "course": new_course
-    }
-
-    students[updatePosition] = updatedItem
-    sortList()
-    print("Element has been updated")
-    return
-
+    print("Delete position " + str(deletePosition))
+    del students[deletePosition]
+    addNewElement()
 
 def main():
     while True:
